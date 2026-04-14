@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product List</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background-color: #000; 
+      color: #ffa500; 
+      text-align: center;
+      margin: 20px;
+    }
+    table { 
+      border-collapse: collapse; 
+      margin: 20px auto; 
+      background-color: #111; 
+      width: 80%;
+      table-layout: fixed;
+    }
+    th, td { 
+      border: 1px solid #ffa500; 
+      padding: 8px; 
+      color: #ffa500;
+      width: 33%; 
+    }
+    th { 
+      background-color: #222; 
+    }
+    h1 { 
+      color: #ffa500; 
+    }
+    button { 
+      margin: 10px; 
+      padding: 8px 16px; 
+      background-color: #ffa500; 
+      color: #000; 
+      border: none; 
+      cursor: pointer; 
+      font-weight: bold;
+    }
+    button:hover { 
+      background-color: #ff7f00; 
+    }
+    #method-used {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #ffa500;
+    }
+    .my-name {
+      color: #ffa500;  
+      margin-top: 0;   
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Product List Comparison</h1>
+  <h2 class="my-name">By: Mark Emil Sola</h2>
+
+  <!-- Buttons -->
+  <div>
+    <button id="reload-innerHTML">Reload with innerHTML</button>
+    <button id="reload-dom">Reload with DOM methods</button>
+    <button id="clear-table">Clear Table</button>
+  </div>
+
+  <!-- Single Table -->
+  <table id="product-table">
+    <thead>
+      <tr>
+        <th>Product Name</th>
+        <th>Price</th>
+        <th>Category</th>
+      </tr>
+    </thead>
+    <tbody id="product-body">
+      <!-- Product rows go here -->
+    </tbody>
+  </table>
+
+  <!-- Method Used Message -->
+  <div id="method-used"></div>
+
+  <script>
+    const products = [
+      { name: "Laptop", price: "₱45,000", category: "Electronics" },
+      { name: "Smartphone", price: "₱30,000", category: "Electronics" },
+      { name: "Office Chair", price: "₱7,500", category: "Furniture" },
+      { name: "Wristwatch", price: "₱12,000", category: "Accessories" },
+      { name: "Electric Fan", price: "₱3,200", category: "Appliances" }
+    ];
+
+    const methodText = document.getElementById("method-used");
+
+    // === InnerHTML Method ===
+    function loadInnerHTML() {
+      const tbody = document.getElementById("product-body");
+      let html = "";
+      products.forEach(p => {
+        html += `<tr><td>${p.name}</td><td>${p.price}</td><td>${p.category}</td></tr>`;
+      });
+      tbody.innerHTML = html;
+      methodText.textContent = "Method used: innerHTML";
+    }
+
+    // === Direct DOM Methods ===
+    function loadDOM() {
+      const tbody = document.getElementById("product-body");
+      tbody.innerHTML = ""; // clear previous rows
+
+      products.forEach(p => {
+        const row = document.createElement("tr");
+
+        const tdName = document.createElement("td");
+        tdName.textContent = p.name;
+        row.appendChild(tdName);
+
+        const tdPrice = document.createElement("td");
+        tdPrice.textContent = p.price;
+        row.appendChild(tdPrice);
+
+        const tdCategory = document.createElement("td");
+        tdCategory.textContent = p.category;
+        row.appendChild(tdCategory);
+
+        tbody.appendChild(row);
+      });
+      methodText.textContent = "Method used: DOM methods";
+    }
+
+    // === Clear Table ===
+    function clearTable() {
+      document.getElementById("product-body").innerHTML = "";
+      methodText.textContent = ""; // remove message when clearing
+    }
+
+    // Buttons
+    document.getElementById("reload-innerHTML").addEventListener("click", loadInnerHTML);
+    document.getElementById("reload-dom").addEventListener("click", loadDOM);
+    document.getElementById("clear-table").addEventListener("click", clearTable);
+
+    // Initial load with innerHTML
+    loadInnerHTML();
+  </script>
+</body>
+</html>
